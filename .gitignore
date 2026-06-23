@@ -1,0 +1,22 @@
+# Carpetas de los IDEs
+.idea/
+.vscode/
+*.iml
+
+# Dependencias (ejemplos comunes)
+node_modules/
+target/
+.gradle/
+.venv/
+administracion/.venv/
+__pycache__/
+*.pyc
+*.log
+local.properties
+*.apk
+usuario/android-kotlin-app/.gradle-local/
+usuario/android-kotlin-app/.gradle/
+usuario/android-kotlin-app/.idea/
+usuario/android-kotlin-app/.kotlin/
+usuario/android-kotlin-app/build/
+usuario/android-kotlin-app/app/build/

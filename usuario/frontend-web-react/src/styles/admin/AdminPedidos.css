@@ -1,0 +1,207 @@
+.admin-pedidos { 
+  max-width: 960px; /* Un poco más de holgura para que los datos respiren */
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* --- BOTONES DE FILTROS DE ESTADOS (Píldoras Minimalistas) --- */
+.pedidos-filtros {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.pedidos-filtro-btn {
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px; /* Forma de píldora moderna */
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #414c5b;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pedido-estado-badge {
+  color: white;
+}
+
+/* Al pasar el mouse, enciende en un tono gris oscuro premium */
+.pedidos-filtro-btn:hover { 
+  border-color: #94a3b8; 
+  color: #0f172a; 
+  background-color: #f8fafc;
+}
+
+/* CAMBIO CLAVE: Estado activo adopta el degradado de control Admin */
+.pedidos-filtro-btn.active { 
+  background: linear-gradient(135deg, #e11d48, #f97316); 
+  color: #ffffff; 
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.2);
+}
+
+/* --- TARJETA DE ORDEN DE COMPRA (PEDIDO CARD) --- */
+.pedido-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px; /* Bordes suaves suavizados */
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.01);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.pedido-card:hover {
+  box-shadow: 0 6px 20px rgba(11, 19, 25, 0.03);
+}
+
+/* Cabecera interna del pedido */
+.pedido-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.5rem;
+  border-bottom: 1px solid #edf2f7;
+  background: #f8fafc; /* Un gris de fondo muy limpio */
+}
+
+.pedido-orden {
+  font-weight: 800; /* Letra extra gruesa para compensar la falta de emojis */
+  font-size: 1rem;
+  color: #0f172a;
+  margin-right: 1rem;
+  letter-spacing: -0.3px;
+}
+
+.pedido-fecha {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+/* Badges de Estado Limpios (¡Sin emojis, puros colores corporativos!) */
+.pedido-estado-badge {
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Clases dinámicas de estados que debes inyectar según tu backend */
+.pedido-estado-badge.pendiente { background-color: #fef3c7; color: #d97706; } /* Amarillo sutil */
+.pedido-estado-badge.procesando { background-color: #e0f2fe; color: #0369a1; } /* Azul sutil */
+.pedido-estado-badge.enviado { background-color: #fae8ff; color: #a21caf; } /* Morado sutil */
+.pedido-estado-badge.entregado { background-color: #dcfce7; color: #15803d; } /* Verde sutil */
+.pedido-estado-badge.cancelado { background-color: #fee2e2; color: #b91c1c; } /* Rojo sutil */
+
+/* Cuerpo de la tarjeta */
+.pedido-card-body { 
+  padding: 1.5rem; 
+}
+
+/* Datos del Comprador y Envío */
+.pedido-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 2rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #475569;
+}
+
+.pedido-total {
+  font-weight: 800;
+  color: #0f172a;
+  font-size: 1.05rem;
+}
+
+/* --- LISTADO INTERNO DE ARTÍCULOS --- */
+.pedido-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  background: #f8fafc; /* Caja interna empotrada */
+  border-radius: 10px;
+  border: 1px solid #f1f5f9;
+}
+
+.pedido-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #334155;
+}
+
+/* Fotos de los productos comprados */
+.pedido-item img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+}
+
+.pedido-item span:nth-child(2) { 
+  flex: 1; 
+  font-weight: 600; /* Destaca el nombre de la laptop */
+  color: #0f172a;
+}
+.pedido-item span:nth-child(3) { 
+  color: #94a3b8; 
+  font-weight: 600;
+}
+.pedido-item span:nth-child(4) { 
+  font-weight: 700; 
+  color: #0f172a; 
+}
+
+/* --- SELECTOR DE CAMBIO DE ESTADO LOGÍSTICO --- */
+.pedido-cambiar-estado {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #f1f5f9; /* Línea divisoria interna */
+}
+
+.pedido-cambiar-estado label {
+  font-size: 0.88rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.pedido-cambiar-estado select {
+  padding: 0.5rem 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #334155;
+  outline: none;
+  cursor: pointer;
+  background-color: #ffffff;
+  transition: all 0.2s ease;
+}
+
+/* El menú desplegable se ilumina en rojo carmesí al interactuar */
+.pedido-cambiar-estado select:focus { 
+  border-color: #e11d48; 
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.08);
+}
+
+.pedido-actualizando { 
+  font-size: 0.82rem; 
+  font-weight: 600;
+  color: #e11d48; /* Texto de carga sincronizado */
+}

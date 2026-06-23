@@ -1,0 +1,246 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+.favoritos__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 19, 25, 0.6); /* Oscurecido orgánico que combina con tu Header Scrolled */
+  z-index: 2000; /* Subido para que quede por encima de todo el header siempre */
+  display: flex;
+  justify-content: flex-end;
+  animation: favFadeIn 0.2s ease;
+}
+
+@keyframes favFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.favoritos__panel {
+  width: 420px; /* Un ancho un poco más estilizado para pantallas de escritorio */
+  max-width: 95vw;
+  height: 100vh;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, sans-serif; /* Unificado con tus fuentes del sistema */
+  animation: favSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes favSlideIn {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+/* --- CABECERA RECONSTRUIDA (Look Premium Inteligente) --- */
+.favoritos__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+  background: #0b1319; /* Fondo oscuro idéntico a tu Header Scrolled */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.favoritos__header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.favoritos__header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.favoritos__header-count {
+  font-size: 0.8rem;
+  color: #94a3b8; /* Gris azulado sutil y legible sobre fondo oscuro */
+  font-weight: 500;
+}
+
+.favoritos__cerrar {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 8px;
+  line-height: 1;
+  transition: all 0.2s;
+}
+.favoritos__cerrar:hover { 
+  color: #ffffff; 
+  background: rgba(255, 255, 255, 0.08); 
+}
+
+/* --- ESTADO VACÍO --- */
+.favoritos__vacio {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: #64748b;
+  padding: 40px;
+}
+
+.favoritos__vacio-icono {
+  font-size: 3rem;
+  opacity: 0.15;
+  color: #0f172a;
+}
+
+/* --- LISTA DE PRODUCTOS GUARDADOS --- */
+.favoritos__lista {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background-color: #f8fafc; /* Fondo gris tenue para que las tarjetas blancas resalten */
+}
+
+/* Scrollbar minimalista tipo Apple */
+.favoritos__lista::-webkit-scrollbar { width: 5px; }
+.favoritos__lista::-webkit-scrollbar-track { background: transparent; }
+.favoritos__lista::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+/* Tarjetas individuales dentro del panel */
+.favoritos__item {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.favoritos__item:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 12px rgba(11, 19, 25, 0.03);
+}
+
+.favoritos__item-img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain; /* Cambiado a contain para que las laptops guardadas no se corten */
+  border-radius: 8px;
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+.favoritos__item-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.favoritos__item-nombre {
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.favoritos__item-marca {
+  color: #64748b;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.favoritos__item-precio {
+  color: #0f172a; /* Unificado al negro premium del catálogo */
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin: 4px 0 2px 0;
+}
+
+.favoritos__item-stock {
+  font-size: 0.72rem;
+  margin: 0;
+  font-weight: 600;
+  color: #10b981; /* Verde esmeralda moderno de éxito */
+}
+
+.favoritos__item-stock.agotado {
+  color: #ef4444; /* Rojo nítido de alerta */
+}
+
+/* --- BOTONES LATERALES DE ACCIÓN --- */
+.favoritos__item-acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.favoritos__btn-carrito,
+.favoritos__btn-quitar {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+/* Botón pasar al carrito unificado en azul */
+.favoritos__btn-carrito {
+  color: #0077ff; 
+}
+.favoritos__btn-carrito:hover:not(:disabled) {
+  background: #f0f7ff;
+  border-color: #0077ff;
+}
+
+/* Botón eliminar de favoritos */
+.favoritos__btn-quitar {
+  color: #64748b;
+}
+.favoritos__btn-quitar:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #ef4444;
+}
+
+.favoritos__btn-carrito:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* --- PIE DEL PANEL --- */
+.favoritos__footer {
+  padding: 20px 24px;
+  border-top: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  flex-shrink: 0;
+}
+
+.favoritos__footer-hint {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  text-align: center;
+}

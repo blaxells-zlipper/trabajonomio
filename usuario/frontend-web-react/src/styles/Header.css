@@ -1,0 +1,531 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  color: white;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  background-color: transparent;
+  border-bottom: 2px solid transparent;
+}
+
+.header--scrolled {
+  background-color: #0b1319; 
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08); 
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+
+.header__inner {
+  max-width: 90%; 
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0; 
+  gap: 24px;
+}
+
+
+/* --- NUEVA ESTRUCTURA DEL LOGO --- */
+.header__logo-contenedor {
+  display: flex;
+  align-items: center;
+  gap: 12px;                  /* Distancia perfecta entre el círculo y las letras */
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.header__logo-imagen {
+  height: 50px;               /* AMANSA EL LOGO: Tamaño ideal para la barra de navegación */
+  width: 50px;
+  object-fit: contain;        /* Mantiene las proporciones circulares perfectas */
+  border-radius: 50%;         /* Asegura la forma esférica si la imagen tuviera bordes */
+}
+
+.header__logo-texto {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 20px;
+  font-weight: 800;           /* Letra imponente para TechNova */
+  color: #ffffff;
+  margin: 0;
+  white-space: nowrap;
+  letter-spacing: -0.5px;
+}
+
+.header__logo-texto span {
+  font-weight: 300;           /* Contraste moderno y limpio para el "AI" */
+  color: #0077ff;             /* El azul corporativo unificado */
+  margin-left: 2px;
+}
+
+
+.header__buscador {
+  position: relative;
+  flex: 1;
+  max-width: 480px;
+}
+
+.header__buscador-campo {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.header__buscador-input {
+  width: 100%;
+  padding: 10px 72px 10px 16px;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.2); /* Borde sutil por defecto */
+  background-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  color: white;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.header__buscador-input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.header--scrolled .header__buscador-input::placeholder {
+}
+
+.header__buscador-input:focus {
+  border-color: #0077ff; /* El azul idéntico al de tu botón */
+  background-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 12px rgba(0, 119, 255, 0.25); /* Destello azul sutil */
+}
+
+.header--scrolled .header__buscador-input  {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.header--scrolled .header__buscador-input:focus {
+border-color: #0077ff;
+color: white;
+}
+
+.header__buscador-limpiar {
+  position: absolute;
+  right: 38px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: rgba(255,255,255,0.6);
+  font-size: 14px;
+  line-height: 1;
+  padding: 0;
+}
+
+.header__buscador-lupa {
+  position: absolute;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.header__buscador-lupa svg {
+  color: white !important;
+}
+
+.header__sugerencias {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  list-style: none;
+  padding: 8px 0;
+  margin: 0;
+  z-index: 2000;
+}
+
+.header__sugerencia-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  cursor: pointer;
+  gap: 10px;
+  transition: background 0.15s;
+}
+
+.header__sugerencia-item:hover {
+  background-color: #f0fdfe;
+}
+
+.header__sug-nombre {
+  font-weight: 600;
+  color: #1a1a2e;
+  flex: 1;
+  font-size: 14px;
+}
+
+.header__sug-marca {
+  color: #888;
+  font-size: 12px;
+}
+
+.header__sug-precio {
+  color: #00aa6c; 
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.header__sugerencias-vacio {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 14px 16px;
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+  z-index: 2000;
+  margin-top: 4px;
+}
+
+.header__acciones {
+  display: flex;
+  align-items: center;
+  gap: 26px;                  /* Separa los iconos para que se vean ordenados */
+  flex-shrink: 0;
+}
+
+.header__bienvenida {
+  color: #94a3b8;             /* Cambiado de cian a gris azulado neutro y elegante */
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  margin-right: 8px;
+}
+
+.header__icono {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: #e2e8f0;             /* Tono blanco hueso sutil */
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.header__icono:hover,
+.header__icono--activo {
+  color: #0077ff;             /* Enciende en azul al pasar el cursor o estar activo */
+  transform: translateY(-2px);/* Sutil relieve al interactuar */
+  opacity: 1;                 /* Limpia la opacidad previa */
+}
+
+
+.header__icono--activo {
+  opacity: 0.75;
+}
+
+.header__cuenta {
+  position: relative;
+}
+
+.header__menu-cuenta {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  background: #0b1319;      
+  border: 1px solid rgba(255, 255, 255, 0.08); 
+  border-radius: 12px;
+  min-width: 220px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  z-index: 2000;
+  overflow: hidden;
+  animation: menuFadeIn 0.15s ease;
+}
+
+@keyframes menuFadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.header__menu-header {
+  padding: 14px 16px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.header__menu-nombre {
+  color: white !important;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.header__menu-correo {
+  color: rgba(255,255,255,0.5);
+  font-size: 12px;
+}
+
+.header__menu-divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.06); /* Divisores minimalistas oscuros */
+  margin: 0;
+}
+
+.header__menu-opcion {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  background: none;
+  border: none;
+  color: rgb(228, 223, 223) !important;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+
+.header__menu-opcion--danger {
+  color: #ff4757 !important;
+}
+
+.header__menu-opcion--danger:hover {
+  background-color: rgba(255, 71, 87, 0.1);
+}
+
+.header__carrito {
+  position: relative;
+}
+
+.header__badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: #ff4757;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid black;
+}
+
+.header__menu-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+}
+ 
+.header__menu-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+ 
+.header__menu-nombre {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+ 
+.header__menu-correo {
+  display: block;
+  font-size: 0.75rem;
+  color: #999;
+}
+ 
+.header__menu-opcion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 16px;
+  border: none;
+  background: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+}
+ 
+.header__menu-opcion:hover {
+  background: #f5f5f5;
+  color: #1a1a2e;
+}
+ 
+.header__menu-opcion--danger {
+  color: #c0392b;
+  font-weight: 600;
+}
+ 
+.header__menu-opcion--danger:hover {
+  background: #fff0f0;
+  color: #c0392b;
+}
+ 
+.header__menu-divider {
+  border: none;
+  border-top: 1px solid #f0f0f0;
+  margin: 4px 0;
+}
+
+.header__sugerencias {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+
+  width: min(680px, 92vw);
+
+  background: white;
+  border-radius: 16px;
+
+  box-shadow:
+    0 12px 40px rgba(0,0,0,0.14);
+
+  display: flex;
+  overflow: hidden;
+
+  z-index: 3000;
+}
+
+
+
+.header__sugerencias-left {
+  width: 35%;
+  border-right: 1px solid #f0f0f0;
+  padding: 18px;
+}
+
+.header__sugerencias-titulo {
+  font-size: 13px;
+  font-weight: 700;
+  color: #999;
+  margin-bottom: 14px;
+}
+
+.header__resultado-simple {
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s;
+  color: #1a1a2e;
+  font-size: 14px;
+}
+
+.header__resultado-simple:hover {
+  background: #f5fcff;
+}
+
+
+.header__sugerencias-right {
+  flex: 1;
+  padding: 18px;
+}
+
+.header__productos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.header__producto-card {
+  border: 1px solid #f0f0f0;
+  border-radius: 14px;
+
+  padding: 10px;
+
+  cursor: pointer;
+
+  background: white;
+
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  min-height: 185px;
+}
+
+.header__producto-card:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 24px rgba(0,0,0,0.08);
+}
+
+.header__producto-img {
+  width: 100%;
+  height: 95px;
+
+  object-fit: contain;
+  object-position: center;
+
+  display: block;
+
+  margin-bottom: 8px;
+}
+
+.header__producto-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  flex: 1;
+}
+
+.header__producto-nombre {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1a1a2e;
+
+  line-height: 1.3;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+
+  overflow: hidden;
+
+  min-height: 32px;
+}
+
+.header__producto-precio {
+  font-size: 16px;
+  font-weight: 800;
+  color: black;
+}
+
+.header__producto-descuento {
+  font-size: 11px;
+  font-weight: 800;
+  color: #2BBA42;
+}
+

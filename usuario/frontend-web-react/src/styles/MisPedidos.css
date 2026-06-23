@@ -1,0 +1,1087 @@
+/* ═══════════════════════════════════════════════════════════
+   MisPedidos.css — incluye estilos HU-16 (Devoluciones)
+   ═══════════════════════════════════════════════════════════ */
+
+.pedidos-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-end;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+
+.pedidos-panel {
+  width: 540px;
+  max-width: 95vw;
+  height: 100vh;
+  background: #f7f8fa;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); } to { transform: translateX(0); }
+}
+
+.pedidos-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  flex-shrink: 0;
+}
+
+.pedidos-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pedidos-titulo {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.pedidos-volver {
+  background: rgba(255,255,255,0.12);
+  border: none;
+  color: #aac4e8;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 6px;
+  transition: background 0.18s, color 0.18s;
+}
+.pedidos-volver:hover { background: rgba(255,255,255,0.2); color: #fff; }
+
+.pedidos-cerrar {
+  background: none;
+  border: none;
+  color: #8899bb;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+}
+.pedidos-cerrar:hover { color: #fff; background: rgba(255,255,255,0.1); }
+
+.pedidos-contenido {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pedidos-cargando {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #888;
+  font-size: 0.9rem;
+  padding: 32px 0;
+  justify-content: center;
+}
+
+.pedidos-spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid #ddd;
+  border-top-color: #00aadd;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.pedidos-cargando-txt {
+  color: #aaa;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 12px 0;
+}
+
+.pedidos-vacio {
+  text-align: center;
+  padding: 48px 0;
+  color: #999;
+}
+.pedidos-vacio-icono { font-size: 3rem; display: block; margin-bottom: 12px; }
+.pedidos-vacio p { font-size: 1rem; font-weight: 600; margin: 0 0 4px; }
+.pedidos-vacio small { font-size: 0.82rem; }
+
+.pedido-card {
+  height: auto !important; 
+  min-height: fit-content;
+  
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.01);
+  display: flex;
+  flex-direction: column;
+}
+
+.pedido-card:hover {
+  border-color: #00aadd;
+  box-shadow: 0 4px 16px rgba(0, 170, 221, 0.12);
+  transform: translateY(-1px);
+}
+
+.pedido-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.pedido-orden {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: #1a1a2e;
+  display: block;
+}
+
+.pedido-fecha {
+  font-size: 0.76rem;
+  color: #999;
+  display: block;
+  margin-top: 2px;
+}
+
+.pedido-estado-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.pedido-card-mid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.pedido-card-body {
+  padding: 1.25rem 1.5rem !important; /* Le da el espacio exacto abajo para que el texto respire */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+
+.pedido-items-count {
+  font-size: 0.82rem;
+  color: #777;
+}
+
+.pedido-total {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #1a1a2e;
+}
+
+.pedido-estimado {
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 10px;
+}
+.pedido-estimado strong { color: #1a1a2e; }
+
+.pedido-mini-progreso {
+  display: flex;
+  align-items: center;
+  margin: 10px 0 8px;
+}
+
+.pedido-mini-paso {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.pedido-mini-circulo {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #e8e8e8;
+  border: 2px solid #e8e8e8;
+  font-size: 0.6rem;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+
+.pedido-mini-paso.activo .pedido-mini-circulo {
+  background: #00aadd;
+  border-color: #00aadd;
+}
+
+.pedido-mini-linea {
+  flex: 1;
+  height: 2px;
+  background: #e8e8e8;
+  transition: background 0.3s;
+}
+
+.pedido-mini-linea.activo { background: #00aadd; }
+
+.pedido-card-footer {
+  text-align: right;
+  margin-top: 6px;
+}
+
+.pedido-ver-mas {
+  font-size: 0.78rem;
+  color: #00aadd;
+  font-weight: 600;
+}
+
+/* ── Detalle de pedido ─────────────────────────────────────── */
+
+.detalle-estado-actual {
+  border-radius: 10px;
+  border: 1.5px solid;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.detalle-estado-icono { font-size: 2rem; }
+
+.detalle-estado-label {
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 0 0 2px;
+}
+
+.detalle-entrega-est {
+  font-size: 0.82rem;
+  color: #666;
+  margin: 0;
+}
+.detalle-entrega-est strong { color: #1a1a2e; }
+
+.detalle-info {
+  background: #fff;
+  border-radius: 10px;
+  border: 1.5px solid #e8e8e8;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.detalle-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.detalle-lbl {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  padding-top: 1px;
+}
+
+.detalle-val {
+  font-size: 0.88rem;
+  color: #1a1a2e;
+  text-align: right;
+}
+
+.detalle-val--total {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #00aadd;
+}
+
+.detalle-seccion {
+  background: #fff;
+  border-radius: 10px;
+  border: 1.5px solid #e8e8e8;
+  padding: 16px;
+}
+
+.detalle-seccion-titulo {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #888;
+  margin: 0 0 14px;
+}
+
+.detalle-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.detalle-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.detalle-item-img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid #eee;
+  background: #fafafa;
+}
+
+.detalle-item-info { flex: 1; }
+
+.detalle-item-nombre {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 0 0 2px;
+}
+
+.detalle-item-meta {
+  font-size: 0.78rem;
+  color: #999;
+  margin: 0;
+}
+
+.detalle-item-subtotal {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #1a1a2e;
+  white-space: nowrap;
+}
+
+/* ── Timeline ───────────────────────────────────────────────── */
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 14px;
+}
+
+.timeline-izq {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.timeline-circulo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.timeline-linea {
+  width: 2px;
+  flex: 1;
+  background: #e8e8e8;
+  margin: 4px 0;
+  min-height: 20px;
+}
+
+.timeline-der {
+  padding-bottom: 20px;
+  flex: 1;
+}
+
+.timeline-estado {
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin: 6px 0 2px;
+}
+
+.timeline-desc {
+  font-size: 0.84rem;
+  color: #555;
+  margin: 0 0 4px;
+}
+
+.timeline-fecha {
+  font-size: 0.75rem;
+  color: #aaa;
+  margin: 0;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   HU-16 — DEVOLUCIONES
+   ════════════════════════════════════════════════════════════ */
+
+/* Badge en la tarjeta de pedido (lista) */
+.devolucion-badge-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid;
+  margin: 8px 0 4px;
+}
+
+/* Botón "Solicitar devolución" en tarjeta y en detalle */
+.btn-solicitar-devolucion {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 7px 14px;
+  background: #fff;
+  border: 1.5px solid #e05252;
+  color: #e05252;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s, transform 0.13s;
+  width: 100%;
+  justify-content: center;
+}
+.btn-solicitar-devolucion:hover {
+  background: #fff5f5;
+  transform: translateY(-1px);
+}
+
+.btn-solicitar-devolucion--detalle {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  padding: 9px 18px;
+}
+
+/* Bloque en detalle: devolución disponible */
+.devolucion-info-detalle {
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.devolucion-disponible {
+  background: #fff5f5;
+  border: 1.5px dashed #f5a0a0;
+}
+
+.devolucion-icono-grande {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+  color: #e05252;
+}
+
+.devolucion-titulo-det {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #1a1a2e;
+  margin: 0 0 4px;
+}
+
+.devolucion-sub-det {
+  font-size: 0.8rem;
+  color: #777;
+  margin: 0;
+}
+
+/* Bloque en detalle: estado de devolución existente */
+.devolucion-estado-detalle {
+  border-radius: 10px;
+  border: 1.5px solid;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.devolucion-estado-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.devolucion-estado-icono { font-size: 1.8rem; }
+
+.devolucion-estado-label {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin: 0 0 2px;
+}
+
+.devolucion-estado-fecha {
+  font-size: 0.76rem;
+  color: #888;
+  margin: 0;
+}
+
+.devolucion-estado-filas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid rgba(0,0,0,0.07);
+  padding-top: 10px;
+}
+
+.devolucion-estado-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.devolucion-estado-fila--col {
+  flex-direction: column;
+  gap: 4px;
+}
+
+.devolucion-estado-lbl {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.devolucion-estado-val {
+  font-size: 0.85rem;
+  color: #1a1a2e;
+  text-align: right;
+}
+
+.devolucion-comentario {
+  text-align: left;
+  font-style: italic;
+  color: #444;
+  background: rgba(0,0,0,0.03);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+/* Mensaje de no disponible */
+.devolucion-no-disponible {
+  font-size: 0.83rem;
+  color: #aaa;
+  text-align: center;
+  padding: 10px 0 2px;
+  margin: 0;
+}
+
+/* ── Modal de solicitud de devolución ──────────────────────── */
+
+.devolucion-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 1100;         /* encima del panel lateral */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeIn 0.18s ease;
+}
+
+.devolucion-modal {
+  background: #fff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modalUp 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes modalUp {
+  from { transform: translateY(24px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.devolucion-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.devolucion-modal-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.devolucion-modal-icono {
+  font-size: 1.6rem;
+  width: 40px;
+  height: 40px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #fff;
+}
+
+.devolucion-modal-titulo {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+
+.devolucion-modal-orden {
+  font-size: 0.78rem;
+  color: #aac4e8;
+  margin: 2px 0 0;
+}
+
+.devolucion-modal-cerrar {
+  background: none;
+  border: none;
+  color: #8899bb;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+}
+.devolucion-modal-cerrar:hover { color: #fff; background: rgba(255,255,255,0.1); }
+
+.devolucion-modal-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+/* Aviso de plazo */
+.devolucion-aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #f0f8ff;
+  border: 1px solid #bee3f8;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  color: #2b6cb0;
+  line-height: 1.5;
+}
+.devolucion-aviso p { margin: 0; }
+
+/* Campo de formulario */
+.devolucion-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.devolucion-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.devolucion-requerido { color: #e05252; margin-left: 2px; }
+.devolucion-opcional  { font-weight: 400; color: #aaa; font-size: 0.78rem; }
+
+/* Opciones de motivo tipo radio-card */
+.devolucion-motivos {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.devolucion-motivo-opcion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1.5px solid #e8e8e8;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #333;
+  transition: border-color 0.15s, background 0.15s;
+  user-select: none;
+}
+
+.devolucion-motivo-opcion input[type="radio"] {
+  accent-color: #00aadd;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.devolucion-motivo-opcion:hover {
+  border-color: #00aadd;
+  background: #f0fbff;
+}
+
+.devolucion-motivo-opcion.seleccionado {
+  border-color: #00aadd;
+  background: #e8f7fd;
+  color: #006690;
+  font-weight: 600;
+}
+
+/* Textarea */
+.devolucion-textarea {
+  width: 100%;
+  border: 1.5px solid #e8e8e8;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  color: #1a1a2e;
+  resize: vertical;
+  font-family: inherit;
+  transition: border-color 0.18s;
+  box-sizing: border-box;
+}
+.devolucion-textarea:focus {
+  outline: none;
+  border-color: #00aadd;
+}
+
+.devolucion-chars {
+  font-size: 0.72rem;
+  color: #bbb;
+  text-align: right;
+}
+
+/* Error */
+.devolucion-error {
+  background: #fff5f5;
+  border: 1px solid #fc8181;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.83rem;
+  color: #c0392b;
+}
+
+/* Footer del modal */
+.devolucion-modal-footer {
+  display: flex;
+  gap: 10px;
+  padding: 16px 20px;
+  border-top: 1px solid #f0f0f0;
+  background: #fafafa;
+}
+
+.devolucion-btn-cancelar {
+  flex: 1;
+  padding: 10px;
+  border: 1.5px solid #e8e8e8;
+  background: #fff;
+  color: #666;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.devolucion-btn-cancelar:hover { background: #f5f5f5; border-color: #ccc; }
+
+.devolucion-btn-enviar {
+  flex: 2;
+  padding: 10px;
+  background: linear-gradient(135deg, #00aadd, #0088bb);
+  border: none;
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.18s, transform 0.13s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.devolucion-btn-enviar:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+.devolucion-btn-enviar:disabled             { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+.devolucion-spinner-btn {
+  width: 14px;
+  height: 14px;
+  border-width: 2px;
+  border-color: rgba(255,255,255,0.35);
+  border-top-color: #fff;
+}
+
+/* Badge en tarjeta de lista */
+.devolucion-badge-card {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 0.75rem; font-weight: 700; padding: 4px 10px;
+  border-radius: 20px; border: 1px solid; margin: 8px 0 4px;
+}
+
+/* Botón solicitar devolución */
+.btn-solicitar-devolucion {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+  padding: 7px 14px; background: #fff; border: 1.5px solid #e05252;
+  color: #e05252; font-size: 0.8rem; font-weight: 700; border-radius: 8px;
+  cursor: pointer; transition: background 0.18s, transform 0.13s;
+  width: 100%; justify-content: center;
+}
+.btn-solicitar-devolucion:hover { background: #fff5f5; transform: translateY(-1px); }
+.btn-solicitar-devolucion--detalle { margin-top: 12px; font-size: 0.85rem; padding: 9px 18px; }
+
+/* Botón datos bancarios en tarjeta */
+.btn-bancario-card {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; margin-top: 10px; padding: 8px 14px;
+  background: #e8f4fd; border: 1.5px solid #63b3ed; color: #1565c0;
+  font-size: 0.82rem; font-weight: 700; border-radius: 8px; cursor: pointer;
+  transition: background 0.15s, transform 0.13s;
+}
+.btn-bancario-card:hover { background: #bee3f8; transform: translateY(-1px); }
+
+/* Botón datos bancarios en detalle */
+.btn-bancario-detalle {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; margin-top: 12px; padding: 10px;
+  background: #1565c0; border: none; color: #fff;
+  font-size: 0.86rem; font-weight: 700; border-radius: 8px; cursor: pointer;
+  transition: opacity 0.15s, transform 0.13s; font-family: inherit;
+}
+.btn-bancario-detalle:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* Confirmación datos bancarios enviados */
+.devolucion-bancario-ok {
+  background: #e8f5e9; border: 1px solid #68d391; border-radius: 8px;
+  padding: 10px 12px; font-size: 0.82rem; color: #276749; margin-top: 10px;
+  font-weight: 600;
+}
+
+/* Sección info devolución disponible en detalle */
+.devolucion-info-detalle {
+  border-radius: 8px; padding: 14px; display: flex; gap: 14px; align-items: flex-start;
+}
+.devolucion-disponible { background: #fff5f5; border: 1.5px dashed #f5a0a0; }
+.devolucion-icono-grande { font-size: 1.6rem; flex-shrink: 0; color: #e05252; }
+.devolucion-titulo-det { font-weight: 700; font-size: 0.9rem; color: #1a1a2e; margin: 0 0 4px; }
+.devolucion-sub-det    { font-size: 0.8rem; color: #777; margin: 0; }
+
+/* Estado de devolución en detalle */
+.devolucion-estado-detalle {
+  border-radius: 10px; border: 1.5px solid; padding: 14px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.devolucion-estado-top  { display: flex; align-items: center; gap: 12px; }
+.devolucion-estado-icono { font-size: 1.8rem; }
+.devolucion-estado-label { font-weight: 700; font-size: 0.95rem; margin: 0 0 2px; }
+.devolucion-estado-fecha { font-size: 0.76rem; color: #888; margin: 0; }
+
+.devolucion-estado-filas {
+  display: flex; flex-direction: column; gap: 8px;
+  border-top: 1px solid rgba(0,0,0,0.07); padding-top: 10px;
+}
+.devolucion-estado-fila { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.devolucion-estado-fila--col { flex-direction: column; gap: 4px; }
+.devolucion-estado-lbl { font-size: 0.75rem; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+.devolucion-estado-val { font-size: 0.85rem; color: #1a1a2e; text-align: right; }
+.devolucion-comentario  { text-align: left; font-style: italic; color: #444; background: rgba(0,0,0,0.03); padding: 6px 10px; border-radius: 6px; font-size: 0.82rem; line-height: 1.5; }
+
+.devolucion-no-disponible { font-size: 0.83rem; color: #aaa; text-align: center; padding: 10px 0 2px; margin: 0; }
+
+/* ── Modal base ─────────────────────────────────────────── */
+.devolucion-modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 1100;
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+  animation: fadeIn 0.18s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.devolucion-modal {
+  background: #fff; border-radius: 16px; width: 100%; max-width: 460px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25); display: flex; flex-direction: column;
+  overflow: hidden; animation: modalUp 0.25s cubic-bezier(0.22,1,0.36,1);
+}
+.devolucion-modal--bancario { max-width: 500px; }
+@keyframes modalUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.devolucion-modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 20px; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+.devolucion-modal-header--bancario { background: linear-gradient(135deg, #1565c0, #0e3fa8); }
+.devolucion-modal-header-left { display: flex; align-items: center; gap: 12px; }
+.devolucion-modal-icono {
+  font-size: 1.6rem; width: 40px; height: 40px; background: rgba(255,255,255,0.12);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; color: #fff;
+}
+.devolucion-modal-titulo { font-size: 1rem; font-weight: 700; color: #fff; margin: 0; }
+.devolucion-modal-orden  { font-size: 0.78rem; color: #aac4e8; margin: 2px 0 0; }
+.devolucion-modal-cerrar {
+  background: none; border: none; color: #8899bb; font-size: 1.1rem;
+  cursor: pointer; padding: 6px; border-radius: 6px; transition: color 0.2s, background 0.2s;
+}
+.devolucion-modal-cerrar:hover { color: #fff; background: rgba(255,255,255,0.1); }
+
+.devolucion-modal-body {
+  padding: 20px; display: flex; flex-direction: column; gap: 16px;
+  max-height: 62vh; overflow-y: auto;
+}
+
+.devolucion-aviso {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: #f0f8ff; border: 1px solid #bee3f8;
+  border-radius: 8px; padding: 10px 12px; font-size: 0.82rem; color: #2b6cb0; line-height: 1.5;
+}
+.devolucion-aviso p { margin: 0; }
+
+.devolucion-campo { display: flex; flex-direction: column; gap: 8px; }
+.devolucion-label { font-size: 0.82rem; font-weight: 700; color: #1a1a2e; }
+.devolucion-requerido { color: #e05252; margin-left: 2px; }
+.devolucion-opcional  { font-weight: 400; color: #aaa; font-size: 0.78rem; }
+
+/* Radio motivos */
+.devolucion-motivos { display: flex; flex-direction: column; gap: 6px; }
+.devolucion-motivo-opcion {
+  display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+  border: 1.5px solid #e8e8e8; border-radius: 8px; cursor: pointer;
+  font-size: 0.85rem; color: #333; transition: border-color 0.15s, background 0.15s; user-select: none;
+}
+.devolucion-motivo-opcion input[type="radio"] { accent-color: #00aadd; width: 16px; height: 16px; flex-shrink: 0; }
+.devolucion-motivo-opcion:hover     { border-color: #00aadd; background: #f0fbff; }
+.devolucion-motivo-opcion.seleccionado { border-color: #00aadd; background: #e8f7fd; color: #006690; font-weight: 600; }
+
+.devolucion-foto-badge {
+  font-size: 0.7rem; background: #fff3e0; color: #e65100;
+  border-radius: 4px; padding: 1px 6px; margin-left: 6px; font-weight: 600;
+}
+
+/* Grid de fotos en modal */
+.devolucion-fotos-grid { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.devolucion-foto-thumb {
+  position: relative; width: 80px; height: 80px;
+}
+.devolucion-foto-thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; border: 1.5px solid #e0e0e0; }
+.devolucion-foto-quitar {
+  position: absolute; top: -6px; right: -6px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: #e05252; border: 2px solid #fff; color: #fff;
+  font-size: 0.6rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s;
+}
+.devolucion-foto-quitar:hover { background: #c0392b; }
+
+.devolucion-foto-agregar {
+  width: 80px; height: 80px; border: 2px dashed #ccc; border-radius: 8px;
+  background: #fafafa; cursor: pointer; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2px; color: #aaa;
+  font-size: 0.7rem; transition: border-color 0.15s, color 0.15s;
+}
+.devolucion-foto-agregar span { font-size: 1.4rem; line-height: 1; }
+.devolucion-foto-agregar:hover { border-color: #00aadd; color: #00aadd; }
+
+/* Textarea */
+.devolucion-textarea {
+  width: 100%; border: 1.5px solid #e8e8e8; border-radius: 8px; padding: 10px 12px;
+  font-size: 0.85rem; color: #1a1a2e; resize: vertical; font-family: inherit;
+  transition: border-color 0.18s; box-sizing: border-box;
+}
+.devolucion-textarea:focus { outline: none; border-color: #00aadd; }
+.devolucion-chars { font-size: 0.72rem; color: #bbb; text-align: right; }
+
+.devolucion-error {
+  background: #fff5f5; border: 1px solid #fc8181;
+  border-radius: 8px; padding: 10px 12px; font-size: 0.83rem; color: #c0392b;
+}
+
+/* Footer del modal */
+.devolucion-modal-footer {
+  display: flex; gap: 10px; padding: 16px 20px;
+  border-top: 1px solid #f0f0f0; background: #fafafa;
+}
+.devolucion-btn-cancelar {
+  flex: 1; padding: 10px; border: 1.5px solid #e8e8e8; background: #fff;
+  color: #666; font-size: 0.88rem; font-weight: 600; border-radius: 8px;
+  cursor: pointer; transition: background 0.15s; font-family: inherit;
+}
+.devolucion-btn-cancelar:hover { background: #f5f5f5; }
+
+.devolucion-btn-enviar {
+  flex: 2; padding: 10px;
+  background: linear-gradient(135deg, #00aadd, #0088bb);
+  border: none; color: #fff; font-size: 0.88rem; font-weight: 700;
+  border-radius: 8px; cursor: pointer; transition: opacity 0.18s, transform 0.13s;
+  display: flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit;
+}
+.devolucion-btn-enviar--bancario { background: linear-gradient(135deg, #1565c0, #0e3fa8); }
+.devolucion-btn-enviar:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+.devolucion-btn-enviar:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.devolucion-spinner-btn { width: 14px; height: 14px; border-width: 2px; border-color: rgba(255,255,255,0.35); border-top-color: #fff; }
+
+/* Formulario bancario */
+.bancario-intro { font-size: 0.84rem; color: #444; line-height: 1.6; display: flex; flex-direction: column; gap: 8px; }
+.bancario-intro p { margin: 0; }
+.bancario-intro strong { color: #1a1a2e; }
+
+.bancario-select, .bancario-input {
+  padding: 10px 12px; border: 1.5px solid #e0e0e0; border-radius: 8px;
+  font-size: 0.88rem; color: #1a1a2e; background: #fafafa; outline: none;
+  font-family: inherit; transition: border-color 0.18s; width: 100%; box-sizing: border-box;
+}
+.bancario-select:focus, .bancario-input:focus { border-color: #1565c0; background: #fff; }
+
+.bancario-aviso {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: #fff8e1; border: 1px solid #f6d860;
+  border-radius: 8px; padding: 10px 12px; font-size: 0.8rem; color: #b7791f; line-height: 1.5;
+}
+.bancario-aviso p { margin: 0; }

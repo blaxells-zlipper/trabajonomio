@@ -1,0 +1,314 @@
+.admin-productos { 
+  max-width: 1100px; 
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* --- BOTÓN DE AGREGAR PRODUCTO (Insignia Admin) --- */
+.admin-btn-primary {
+  background: linear-gradient(135deg, #e11d48, #f97316); /* El carmesí/naranja de control */
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.65rem 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.15);
+}
+
+.admin-btn-primary:hover:not(:disabled) { 
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.admin-btn-primary:disabled { 
+  opacity: 0.4; 
+  cursor: not-allowed; 
+  box-shadow: none;
+}
+
+/* --- LA TABLA DE PRODUCTOS CONTROLES --- */
+.admin-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden; /* El secreto pro: encapsula las esquinas curvas */
+  font-size: 0.88rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.01);
+}
+
+.admin-tabla th {
+  background: #f8fafc;
+  padding: 0.85rem 1rem;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #edf2f7;
+}
+
+.admin-tabla td {
+  padding: 1rem;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  vertical-align: middle;
+}
+
+.admin-tabla tr:last-child td { 
+  border-bottom: none; 
+}
+
+/* Fila cuando un producto está desactivado */
+.fila-deshabilitada td { 
+  opacity: 0.45; 
+  background-color: #fafafa;
+}
+
+/* Miniaturas de Laptops y Periféricos en la tabla */
+.admin-producto-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain; /* Evita que las fotos se deformen */
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+}
+
+/* --- BADGES DE ESTADO (STOCK) --- */
+.admin-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.admin-badge.disponible { 
+  background: #dcfce7; /* Verde suave moderno */
+  color: #15803d; 
+}
+
+.admin-badge.deshabilitado { 
+  background: #f1f5f9; 
+  color: #475569; 
+}
+
+/* --- CONTENEDOR DE ACCIONES (ACCIONAR) --- */
+.admin-acciones { 
+  display: flex; 
+  gap: 6px; 
+}
+
+/* Botón Editar Estilizado */
+.admin-btn-editar {
+  background: #f8fafc;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.admin-btn-editar:hover { 
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+/* Botón Deshabilitar (Rojo Sutil) */
+.admin-btn-deshabilitar {
+  background: #fff5f5;
+  color: #e11d48;
+  border: 1px solid #fee2e2;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.admin-btn-deshabilitar:hover { 
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+/* Botón Habilitar (Verde Sutil) */
+.admin-btn-habilitar {
+  background: #f0fdf4;
+  color: #16a34a;
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.admin-btn-habilitar:hover { 
+  background: #dcfce7; 
+}
+
+/* --- RECONSTRUCCIÓN DEL MODAL INTERNO FORMULARIO --- */
+.admin-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 19, 25, 0.6); /* Oscurecido integrado */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+}
+
+.admin-modal {
+  background: #fff;
+  border-radius: 16px;
+  padding: 2.5rem;
+  width: 90%;
+  max-width: 640px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+}
+
+.admin-modal h2 {
+  margin: 0 0 1.75rem 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.4px;
+}
+
+.admin-modal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.admin-input-group { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 6px; 
+}
+
+.admin-input-group label { 
+  font-size: 0.82rem; 
+  color: #64748b; 
+  font-weight: 600; 
+}
+
+.admin-input-group input,
+.admin-input-group textarea,
+.admin-input-group select {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #334155;
+  outline: none;
+  transition: all 0.2s ease;
+  background-color: #ffffff;
+}
+
+/* El foco enciende con tu rojo de Admin */
+.admin-input-group input:focus,
+.admin-input-group textarea:focus,
+.admin-input-group select:focus { 
+  border-color: #e11d48; 
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.08);
+}
+
+.full-width { 
+  grid-column: 1 / -1; 
+}
+
+/* Checkbox estilizado */
+.checkbox-group { 
+  grid-column: 1 / -1; 
+  flex-direction: row; 
+  align-items: center; 
+}
+
+.checkbox-group label { 
+  display: flex; 
+  align-items: center; 
+  gap: 10px; 
+  font-size: 0.92rem; 
+  font-weight: 500;
+  color: #334155; 
+  cursor: pointer; 
+}
+
+.checkbox-group input[type="checkbox"] {
+  accent-color: #e11d48; /* Fuerza al navegador a pintar el check de tu rojo Admin */
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Acciones finales del formulario */
+.admin-modal-actions { 
+  display: flex; 
+  justify-content: flex-end; 
+  gap: 12px; 
+}
+
+/* Botón Cancelar minimalista */
+.admin-btn-cancelar {
+  background: #ffffff;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0.65rem 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.admin-btn-cancelar:hover { 
+  background: #f8fafc; 
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+.admin-tabla td:last-child {
+  text-align: right;           /* Lleva los botones hacia el extremo de forma elegante */
+  min-width: 180px;            /* Evita que la celda se achique y asfixie los botones */
+  white-space: nowrap;         /* Prohíbe terminantemente que los botones se bajen a otra línea */
+}
+
+.admin-acciones { 
+  display: inline-flex;        /* Cambiado a inline-flex para un comportamiento más estable */
+  gap: 8px; 
+  align-items: center;         /* Centra verticalmente los botones entre sí */
+  justify-content: flex-end;   /* Alinea el bloque hacia la derecha de la celda */
+  vertical-align: middle;      /* Garantiza la simetría vertical con el resto de la fila */
+}
+
+.admin-btn-editar,
+.admin-btn-deshabilitar,
+.admin-btn-habilitar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;                /* Forzamos una altura exacta unificada */
+  padding: 0 14px;             /* Controlamos el aire a los lados sin romper la línea */
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  box-sizing: border-box;
+  white-space: nowrap;         /* Evita que el texto interno salte de línea */
+}

@@ -1,0 +1,246 @@
+.admin-stats { 
+  max-width: 960px;
+  margin: 0; 
+  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; 
+  width: 100%;
+}
+
+.admin-page-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 2rem 0; 
+  letter-spacing: -0.5px;
+  text-align: left;    
+  width: 100%;
+  margin-bottom: 1.5rem !important;
+}
+
+.admin-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.stats-filtros {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  background: #ffffff;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  width: 100%; 
+  box-sizing: border-box; 
+}
+
+.stats-filtro-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.stats-filtro-group label {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.stats-filtro-group input {
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #334155;
+  outline: none;
+  transition: all 0.2s;
+  background-color: #ffffff;
+}
+
+.stats-filtro-group input:focus { 
+  border-color: #e11d48; 
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.08);
+}
+
+.stats-filtro-btn {
+  padding: 0.6rem 1.4rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  background: linear-gradient(135deg, #e11d48, #f97316); 
+  color: #fff;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.15);
+  height: fit-content;
+}
+
+.stats-filtro-btn:hover { 
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+/* Botón Limpiar minimalista */
+.stats-filtro-btn.secondary { 
+  background: #ffffff; 
+  color: #64748b; 
+  border: 1px solid #cbd5e1;
+  box-shadow: none;
+}
+
+.stats-filtro-btn.secondary:hover { 
+  background: #f8fafc; 
+  color: #0f172a;
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+}
+
+.stats-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+  width: 100%; 
+}
+
+.stats-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.01);
+}
+
+.stats-card-label {
+  font-size: 0.8rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.stats-card-value {
+  font-size: 1.85rem;
+  font-weight: 800; 
+  color: #0f172a;
+  letter-spacing: -0.5px;
+}
+
+.stats-card-variacion {
+  font-size: 0.82rem;
+  margin-top: 0.5rem;
+  font-weight: 700;
+}
+
+.stats-card-variacion.positivo { color: #10b981; }
+.stats-card-variacion.negativo { color: #ef4444; }
+
+.stats-top-productos {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.75rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.01);
+  width: 100%; 
+  box-sizing: border-box;
+}
+
+.stats-top-productos h2 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin: 0 0 1.25rem;
+  color: #0f172a;
+  letter-spacing: -0.3px;
+}
+
+.stats-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.stats-tabla th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  background: #f8fafc;
+  color: #64748b;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #edf2f7;
+}
+
+.stats-tabla td { 
+  padding: 1rem; 
+  border-top: 1px solid #f1f5f9; 
+  color: #334155;
+}
+
+/* --- CÍRCULO DE POSICIONES (RANK) --- */
+.stats-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: #f1f5f9; /* Cambiado el lila por un gris neutro elegante */
+  color: #475569;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Truco pro: el primer lugar de la lista se corona con tu degradado Admin */
+.stats-tabla tr:first-child .stats-rank {
+  background: linear-gradient(135deg, #e11d48, #f97316);
+  color: #ffffff;
+}
+
+/* --- MENSAJES Y COMPONENTES FLOTANTES --- */
+.stats-empty { color: #94a3b8; font-size: 0.9rem; text-align: center; padding: 2rem; }
+
+.admin-loading { 
+  text-align: center; 
+  color: #e11d48; /* Cambiado a tu rojo de marca */
+  padding: 3rem; 
+  font-size: 0.95rem; 
+  font-weight: 600;
+}
+
+.admin-error { 
+  background: #fff5f5; 
+  color: #e11d48; 
+  border: 1px solid #fee2e2; 
+  border-radius: 8px; 
+  padding: 0.75rem 1rem; 
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.admin-empty { text-align: center; color: #94a3b8; padding: 3rem; }
+
+/* Mensaje Toast emergente inferior */
+.admin-toast { 
+  position: fixed; 
+  bottom: 2rem; 
+  right: 2rem; 
+  background: #0b1319; /* Unificado con tu fondo oscuro */
+  color: #fff; 
+  padding: 0.85rem 1.75rem; 
+  border-radius: 10px; 
+  font-size: 0.9rem; 
+  font-weight: 500;
+  z-index: 9999; 
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}

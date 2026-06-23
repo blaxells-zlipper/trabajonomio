@@ -1,0 +1,135 @@
+.modal__overlay {
+  position: fixed;
+  inset: 0;
+  /* Fondo oscuro semitransparente que unifica con el resto de tus overlays */
+  background-color: rgba(11, 19, 25, 0.6); 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3000; /* Subido para asegurar que se ponga encima del header y los favoritos */
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.modal__caja {
+  background-color: #ffffff;
+  padding: 40px; /* Un poco más de aire interno para un look premium */
+  border-radius: 16px; /* Bordes redondeados más suaves */
+  width: 420px; /* Un ancho ligeramente más estilizado */
+  box-shadow: 0 25px 50px -12px rgba(11, 19, 25, 0.25); /* Sombra difuminada de alta gama */
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal__titulo {
+  margin-bottom: 24px;
+  color: #0f172a; /* Azul oscuro profundo de la marca */
+  font-size: 24px;
+  font-weight: 800; /* Letra robusta estilo título del Hero */
+  letter-spacing: -0.5px;
+  text-align: center;
+}
+
+/* --- CAMPOS DE TEXTO ESTILIZADOS --- */
+.modal__input {
+  width: 100%;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1; /* Borde gris milimétrico */
+  font-size: 15px;
+  font-weight: 500;
+  color: #334155;
+  background-color: #ffffff;
+  box-sizing: border-box;
+  outline: none;
+  transition: all 0.2s ease; /* Transición suave para interactuar */
+}
+
+/* Efecto focus moderno unificado con tu buscador */
+.modal__input:focus {
+  border-color: #0077ff; /* Enciende con tu azul de marca */
+  box-shadow: 0 0 0 3px rgba(0, 119, 255, 0.1);
+  background-color: #fafafa;
+}
+
+/* --- ESTADOS DE ALERTA Y ÉXITO --- */
+.modal__error {
+  color: #ef4444; /* Rojo nítido y moderno de alerta, no el rojo puro de sistema */
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.modal__exito {
+  color: #10b981; /* Verde esmeralda corporativo */
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+/* --- BOTONES UNIFICADOS --- */
+/* Botón principal adaptado al degradado de la tienda */
+.modal__btn-primary {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #0077ff, #00d2ff); 
+  color: #ffffff; /* Texto blanco en vez de negro tosco */
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 119, 255, 0.2);
+}
+
+.modal__btn-primary:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 6px 16px rgba(0, 119, 255, 0.35);
+}
+
+/* Botón secundario/cancelar minimalista */
+.modal__btn-secondary {
+  width: 100%;
+  padding: 12px;
+  background-color: transparent;
+  border: 1px solid #cbd5e1;
+  color: #64748b;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.2s;
+}
+
+.modal__btn-secondary:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+/* --- ENLACES Y TEXTOS --- */
+.modal__texto {
+  margin: 20px 0 10px;
+  font-size: 14px;
+  color: #64748b;
+  text-align: center;
+}
+
+/* Enlace unificado al azul de la tienda (Adiós al Morado) */
+.modal__link {
+  color: #0077ff; 
+  cursor: pointer;
+  font-weight: 700;
+  transition: color 0.15s;
+  margin-left: 4px;
+}
+
+.modal__link:hover {
+  color: #0056b3; /* Un azul más oscuro al pasar el cursor */
+  text-decoration: underline;
+}

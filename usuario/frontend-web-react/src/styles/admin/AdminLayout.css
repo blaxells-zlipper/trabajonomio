@@ -1,0 +1,119 @@
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f8fafc; /* Un gris claro más limpio y tecnológico que el #f8f9fa */
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* --- BARRA LATERAL (SIDEBAR) PREMIUM --- */
+.admin-sidebar {
+  width: 260px; /* Un poco más de ancho para que los textos respiren bien */
+  min-height: 100vh;
+  background: #0b1319; /* Sincronizado con tu Header Scrolled y Favoritos */
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.25rem;
+  position: sticky;
+  top: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* El área del Logotipo */
+.admin-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 2rem;
+  font-size: 1.25rem;
+  font-weight: 800; /* Letra bien gruesa estilo TechNova */
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+
+.admin-logo small {
+  font-size: 0.7rem;
+  color: #94a3b8; /* Gris azulado de alta legibilidad */
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* --- MENÚ DE NAVEGACIÓN INTERNO --- */
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  padding: 0.8rem 1.2rem;
+  border-radius: 8px;
+  color: #94a3b8; /* Texto gris suave por defecto */
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+/* Efecto Hover sutil */
+.admin-nav-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+/* CAMBIO CLAVE: Enlace activo unificado al azul de la tienda (Adiós al Morado) */
+.admin-nav-link.active {
+  background: linear-gradient(135deg, #0077ff, #00d2ff); /* El degradado insignia de tu marca */
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 119, 255, 0.25); /* Sutil brillo azul */
+}
+
+/* --- SECCIÓN DE USUARIO INFERIOR --- */
+.admin-user-info {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-user-info span {
+  color: #64748b;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Botón de Logout refinado */
+.admin-logout-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #94a3b8;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.admin-logout-btn:hover {
+  background: rgba(239, 68, 68, 0.08); /* Fondo rojo translúcido muy suave */
+  border-color: #ef4444; /* Borde rojo de alerta */
+  color: #ef4444;
+}
+
+/* --- CONTENEDOR PRINCIPAL DE CONTENIDO --- */
+.admin-main {
+  flex: 1;
+  padding: 2.5rem; /* Un poco más de aire para las tablas o gráficas del panel */
+  overflow-y: auto;
+}

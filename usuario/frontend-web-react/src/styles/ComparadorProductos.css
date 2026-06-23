@@ -1,0 +1,325 @@
+/* ── ComparadorProductos.css ──────────────────────────────────────────────── */
+
+.comp-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 1100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: compFadeIn 0.22s ease;
+}
+
+@keyframes compFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.comp-panel {
+  width: 100%;
+  max-width: 1100px;
+  max-height: 90vh;
+  background: #fff;
+  border-radius: 24px 24px 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 -12px 64px rgba(0, 0, 0, 0.35);
+  animation: compSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes compSlideUp {
+  from { transform: translateY(80px); opacity: 0.5; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* ── Cabecera ──────────────────────────────────────────────────────────────── */
+.comp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 28px 18px;
+  border-bottom: 1.5px solid #f0f2f7;
+  flex-shrink: 0;
+  background: #fff;
+}
+
+.comp-header__left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.comp-header__icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.comp-header__titulo {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #0f0f1a;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.comp-header__sub {
+  font-size: 0.75rem;
+  color: #999;
+  margin: 2px 0 0;
+  font-weight: 500;
+}
+
+.comp-cerrar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid #e8e8e8;
+  background: transparent;
+  font-size: 0.9rem;
+  color: #666;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.comp-cerrar:hover {
+  background: #e53935;
+  color: #fff;
+  border-color: #e53935;
+}
+
+/* ── Área scrollable ───────────────────────────────────────────────────────── */
+.comp-scroll {
+  overflow-x: auto;
+  overflow-y: auto;
+  flex: 1;
+  padding: 0 0 24px;
+  scrollbar-width: thin;
+  scrollbar-color: #d0d5e8 transparent;
+}
+.comp-scroll::-webkit-scrollbar { height: 5px; width: 5px; }
+.comp-scroll::-webkit-scrollbar-thumb { background: #d0d5e8; border-radius: 4px; }
+
+/* ── Fila de tarjetas de productos ─────────────────────────────────────────── */
+.comp-productos {
+  display: grid;
+  min-width: 600px;
+  padding: 24px 28px 0;
+  gap: 0 12px;
+  align-items: start;
+}
+
+.comp-corner {
+  /* espaciador izquierdo */
+}
+
+.comp-producto-card {
+  background: #f8fafc;
+  border: 1.5px solid #eef2f7;
+  border-radius: 16px;
+  padding: 16px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.comp-producto-card:hover {
+  border-color: #c5d0f5;
+  box-shadow: 0 4px 18px rgba(79, 110, 247, 0.08);
+}
+
+.comp-producto-card__img-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.comp-producto-card__img {
+  width: 100%;
+  max-width: 120px;
+  height: 110px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #fff;
+  padding: 8px;
+  border: 1px solid #f0f0f0;
+}
+
+.comp-producto-card__badge {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #e53935;
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+.comp-producto-card__marca {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #6c8fff;
+  margin: 4px 0 0;
+}
+
+.comp-producto-card__nombre {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0f0f1a;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.comp-producto-card__precio {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #1a7a4a;
+  margin: 2px 0 0;
+}
+
+.comp-producto-card__acciones {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+  width: 100%;
+}
+
+.comp-btn {
+  border: none;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  padding: 7px 0;
+}
+.comp-btn:hover:not(:disabled) {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+.comp-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.comp-btn--detalle {
+  flex: 1;
+  background: linear-gradient(135deg, #6c8fff, #4f6ef7);
+  color: #fff;
+}
+
+.comp-btn--carrito {
+  width: 34px;
+  background: #f0f4ff;
+  color: #4f6ef7;
+  border: 1.5px solid #dde4ff;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+/* ── Tabla de especificaciones ─────────────────────────────────────────────── */
+.comp-tabla-wrap {
+  padding: 20px 28px 0;
+  min-width: 600px;
+}
+
+.comp-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.comp-fila {
+  border-bottom: 1px solid #f0f2f7;
+  transition: background 0.15s;
+}
+.comp-fila:last-child { border-bottom: none; }
+
+/* Fila con diferencias — fondo suave */
+.comp-fila--diferente {
+  background: #fff8f0;
+}
+.comp-fila--diferente:hover {
+  background: #fff3e5;
+}
+.comp-fila:not(.comp-fila--diferente):hover {
+  background: #fafbff;
+}
+
+.comp-fila__label {
+  width: 180px;
+  padding: 12px 16px 12px 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #444;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.comp-fila__badge-diff {
+  display: inline-block;
+  margin-left: 7px;
+  background: #ff8c00;
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 20px;
+  vertical-align: middle;
+  letter-spacing: 0;
+}
+
+.comp-fila__valor {
+  padding: 12px 10px;
+  font-size: 0.84rem;
+  color: #333;
+  text-align: center;
+  vertical-align: middle;
+  line-height: 1.4;
+}
+
+/* Resaltado en filas con diferencias */
+.comp-fila--diferente .comp-fila__valor--resaltado {
+  font-weight: 700;
+  color: #0f0f1a;
+}
+
+/* ── Leyenda ───────────────────────────────────────────────────────────────── */
+.comp-leyenda {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 28px 0;
+  min-width: 600px;
+}
+
+.comp-leyenda__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: #fff8f0;
+  border: 1.5px solid #ffd0a0;
+  flex-shrink: 0;
+}
+
+.comp-leyenda span:last-child {
+  font-size: 0.75rem;
+  color: #aaa;
+  font-weight: 500;
+}
+
+/* ── Responsive ────────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .comp-panel { max-height: 95vh; border-radius: 18px 18px 0 0; }
+  .comp-header { padding: 16px 18px 14px; }
+  .comp-productos, .comp-tabla-wrap, .comp-leyenda { padding-left: 14px; padding-right: 14px; }
+}
